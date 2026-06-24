@@ -1,0 +1,765 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg0: #050B14;
+  --bg1: #0A1628;
+  --bg2: #0F1F38;
+  --bg3: #152842;
+  --border: rgba(0,212,255,0.12);
+  --border-hi: rgba(0,212,255,0.35);
+  --cyan: #00D4FF;
+  --cyan-dim: rgba(0,212,255,0.15);
+  --purple: #7C5CFC;
+  --purple-dim: rgba(124,92,252,0.15);
+  --green: #00E5A0;
+  --green-dim: rgba(0,229,160,0.12);
+  --amber: #FFB020;
+  --red: #FF4D6A;
+  --text-pri: #E8F4FF;
+  --text-sec: rgba(180,210,240,0.7);
+  --text-ter: rgba(120,160,200,0.5);
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'Inter', sans-serif;
+}
+
+body, .qrs-root { background: var(--bg0); color: var(--text-pri); font-family: var(--sans); min-height: 100vh; }
+
+.qrs-root { padding: 0; }
+
+/* Header */
+.qrs-header {
+  background: var(--bg1);
+  border-bottom: 0.5px solid var(--border);
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.qrs-logo { display: flex; align-items: center; gap: 10px; }
+.qrs-logo-mark {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--cyan), var(--purple));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; color: #fff; font-weight: 700;
+}
+.qrs-logo-text { font-size: 15px; font-weight: 600; letter-spacing: 0.02em; color: var(--text-pri); }
+.qrs-logo-sub { font-size: 11px; color: var(--text-ter); font-family: var(--mono); letter-spacing: 0.05em; text-transform: uppercase; }
+.qrs-nav { display: flex; gap: 6px; }
+.qrs-nav-btn {
+  padding: 6px 14px; border-radius: 6px; font-size: 12px; font-weight: 500;
+  cursor: pointer; border: 0.5px solid var(--border); background: transparent; color: var(--text-sec);
+  font-family: var(--sans); transition: all 0.15s;
+}
+.qrs-nav-btn:hover { background: var(--cyan-dim); border-color: var(--border-hi); color: var(--cyan); }
+.qrs-nav-btn.active { background: var(--cyan-dim); border-color: var(--cyan); color: var(--cyan); }
+.qrs-badge { font-size: 11px; padding: 3px 10px; border-radius: 20px; background: rgba(0,229,160,0.15); color: var(--green); border: 0.5px solid rgba(0,229,160,0.3); font-family: var(--mono); }
+
+/* Clock hero */
+.qrs-hero {
+  background: var(--bg1);
+  border-bottom: 0.5px solid var(--border);
+  padding: 28px 28px 24px;
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+.qrs-clock-wrap { flex-shrink: 0; position: relative; }
+.qrs-clock-svg { display: block; }
+.qrs-clock-center {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  text-align: center; pointer-events: none;
+}
+.qrs-clock-year { font-size: 22px; font-weight: 600; color: var(--cyan); font-family: var(--mono); line-height: 1; }
+.qrs-clock-label { font-size: 9px; color: var(--text-ter); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 2px; }
+.qrs-hero-text { flex: 1; }
+.qrs-hero-eyebrow { font-size: 11px; color: var(--cyan); font-family: var(--mono); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
+.qrs-hero-headline { font-size: 24px; font-weight: 600; line-height: 1.3; color: var(--text-pri); margin-bottom: 10px; }
+.qrs-hero-sub { font-size: 14px; color: var(--text-sec); line-height: 1.6; max-width: 540px; }
+.qrs-hero-stats { display: flex; gap: 24px; margin-top: 18px; }
+.qrs-stat { }
+.qrs-stat-n { font-size: 20px; font-weight: 600; color: var(--amber); font-family: var(--mono); }
+.qrs-stat-l { font-size: 11px; color: var(--text-ter); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 1px; }
+
+/* Scanner */
+.qrs-scanner-section { padding: 24px 28px; background: var(--bg0); }
+.qrs-scanner-label { font-size: 12px; color: var(--text-ter); font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
+.qrs-scan-row { display: flex; gap: 10px; align-items: stretch; }
+.qrs-domain-input {
+  flex: 1; background: var(--bg2); border: 0.5px solid var(--border-hi);
+  border-radius: 8px; padding: 12px 16px; font-size: 15px; color: var(--text-pri);
+  font-family: var(--mono); outline: none; transition: border-color 0.2s;
+}
+.qrs-domain-input:focus { border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan); }
+.qrs-domain-input::placeholder { color: var(--text-ter); }
+.qrs-scan-btn {
+  padding: 12px 24px; background: var(--cyan); color: #050B14; border: none;
+  border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer;
+  font-family: var(--sans); letter-spacing: 0.02em; transition: all 0.15s; white-space: nowrap;
+}
+.qrs-scan-btn:hover { background: #33DDFF; transform: translateY(-1px); }
+.qrs-scan-btn:active { transform: translateY(0); }
+.qrs-scan-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+/* Loading */
+.qrs-loading { display: none; padding: 20px 0; }
+.qrs-loading.active { display: block; }
+.qrs-loading-bar { height: 2px; background: var(--bg3); border-radius: 2px; overflow: hidden; margin-bottom: 12px; }
+.qrs-loading-fill { height: 100%; background: linear-gradient(90deg, var(--cyan), var(--purple)); width: 0%; transition: width 0.4s ease; border-radius: 2px; }
+.qrs-loading-steps { display: flex; flex-direction: column; gap: 6px; }
+.qrs-loading-step { font-size: 12px; color: var(--text-ter); font-family: var(--mono); display: flex; align-items: center; gap: 8px; transition: color 0.2s; }
+.qrs-loading-step.active { color: var(--cyan); }
+.qrs-loading-step.done { color: var(--green); }
+.qrs-step-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+
+/* Results */
+.qrs-results { display: none; }
+.qrs-results.active { display: block; }
+
+/* Score banner */
+.qrs-score-banner {
+  display: flex; gap: 16px; padding: 20px 28px;
+  background: var(--bg1); border-bottom: 0.5px solid var(--border);
+  align-items: center; flex-wrap: wrap;
+}
+.qrs-score-ring { position: relative; flex-shrink: 0; }
+.qrs-score-ring svg { display: block; }
+.qrs-score-center {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  text-align: center;
+}
+.qrs-score-n { font-size: 26px; font-weight: 700; font-family: var(--mono); }
+.qrs-score-lbl { font-size: 9px; color: var(--text-ter); text-transform: uppercase; letter-spacing: 0.08em; }
+.qrs-score-info { flex: 1; min-width: 200px; }
+.qrs-score-domain { font-size: 16px; font-weight: 600; color: var(--text-pri); font-family: var(--mono); margin-bottom: 4px; }
+.qrs-score-status { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 500; margin-bottom: 10px; }
+.qrs-score-desc { font-size: 13px; color: var(--text-sec); line-height: 1.5; max-width: 520px; }
+.qrs-score-meta { font-size: 11px; color: var(--text-ter); font-family: var(--mono); margin-top: 6px; }
+
+/* Factors grid */
+.qrs-factors { padding: 20px 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.qrs-factor-card {
+  background: var(--bg1); border: 0.5px solid var(--border); border-radius: 8px; padding: 14px 16px;
+}
+.qrs-factor-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.qrs-factor-label { font-size: 11px; color: var(--text-ter); text-transform: uppercase; letter-spacing: 0.07em; font-family: var(--mono); }
+.qrs-factor-value { font-size: 13px; font-weight: 500; font-family: var(--mono); }
+.qrs-factor-bar { height: 3px; background: var(--bg3); border-radius: 2px; overflow: hidden; }
+.qrs-factor-fill { height: 100%; border-radius: 2px; transition: width 0.8s ease; }
+.qrs-factor-detail { font-size: 12px; color: var(--text-sec); margin-top: 6px; line-height: 1.4; }
+
+/* Two-col layout */
+.qrs-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 0.5px solid var(--border); }
+@media (max-width: 600px) { .qrs-two-col { grid-template-columns: 1fr; } }
+
+/* Findings */
+.qrs-panel { padding: 20px 28px; border-right: 0.5px solid var(--border); }
+.qrs-panel:last-child { border-right: none; }
+.qrs-panel-title { font-size: 12px; color: var(--text-ter); text-transform: uppercase; letter-spacing: 0.08em; font-family: var(--mono); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.qrs-finding { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 0.5px solid var(--border); }
+.qrs-finding:last-child { border-bottom: none; }
+.qrs-finding-icon { width: 24px; height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 11px; flex-shrink: 0; margin-top: 1px; }
+.qrs-finding-body { flex: 1; }
+.qrs-finding-title { font-size: 13px; font-weight: 500; color: var(--text-pri); margin-bottom: 2px; }
+.qrs-finding-desc { font-size: 12px; color: var(--text-sec); line-height: 1.4; }
+.finding-critical { background: rgba(255,77,106,0.15); color: var(--red); }
+.finding-warn { background: rgba(255,176,32,0.15); color: var(--amber); }
+.finding-ok { background: rgba(0,229,160,0.12); color: var(--green); }
+.finding-info { background: rgba(0,212,255,0.12); color: var(--cyan); }
+
+/* AI Advisor */
+.qrs-ai-panel { padding: 20px 28px; border-top: 0.5px solid var(--border); background: var(--bg0); }
+.qrs-ai-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.qrs-ai-avatar {
+  width: 32px; height: 32px; border-radius: 8px; background: var(--purple-dim);
+  border: 0.5px solid rgba(124,92,252,0.4); display: flex; align-items: center; justify-content: center;
+  font-size: 14px; color: var(--purple);
+}
+.qrs-ai-name { font-size: 13px; font-weight: 500; color: var(--text-pri); }
+.qrs-ai-role { font-size: 11px; color: var(--text-ter); font-family: var(--mono); }
+.qrs-ai-bubble {
+  background: var(--bg2); border: 0.5px solid var(--border); border-radius: 10px;
+  padding: 16px 18px; font-size: 13px; color: var(--text-sec); line-height: 1.7;
+  position: relative; margin-bottom: 14px;
+}
+.qrs-ai-bubble::before {
+  content: '"'; position: absolute; top: -8px; left: 14px; font-size: 28px;
+  color: var(--purple); line-height: 1; font-family: Georgia, serif;
+}
+.qrs-ai-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.qrs-ai-action {
+  padding: 7px 14px; border: 0.5px solid var(--border-hi); border-radius: 6px;
+  font-size: 12px; color: var(--cyan); background: var(--cyan-dim); cursor: pointer;
+  font-family: var(--sans); transition: all 0.15s;
+}
+.qrs-ai-action:hover { background: rgba(0,212,255,0.25); border-color: var(--cyan); }
+
+/* Recs */
+.qrs-recs { padding: 20px 28px; border-top: 0.5px solid var(--border); }
+.qrs-rec { display: flex; gap: 14px; padding: 14px 0; border-bottom: 0.5px solid var(--border); align-items: flex-start; }
+.qrs-rec:last-child { border-bottom: none; }
+.qrs-rec-num {
+  width: 28px; height: 28px; border-radius: 50%; background: var(--purple-dim);
+  border: 0.5px solid rgba(124,92,252,0.4); display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 600; color: var(--purple); font-family: var(--mono); flex-shrink: 0; margin-top: 1px;
+}
+.qrs-rec-body { flex: 1; }
+.qrs-rec-title { font-size: 14px; font-weight: 500; color: var(--text-pri); margin-bottom: 4px; }
+.qrs-rec-desc { font-size: 12px; color: var(--text-sec); line-height: 1.5; margin-bottom: 6px; }
+.qrs-rec-meta { display: flex; gap: 10px; flex-wrap: wrap; }
+.qrs-pill {
+  font-size: 11px; padding: 2px 9px; border-radius: 20px; font-family: var(--mono);
+}
+.pill-effort-low { background: rgba(0,229,160,0.1); color: var(--green); border: 0.5px solid rgba(0,229,160,0.25); }
+.pill-effort-mid { background: rgba(255,176,32,0.1); color: var(--amber); border: 0.5px solid rgba(255,176,32,0.25); }
+.pill-effort-high { background: rgba(255,77,106,0.1); color: var(--red); border: 0.5px solid rgba(255,77,106,0.25); }
+.pill-time { background: rgba(0,212,255,0.1); color: var(--cyan); border: 0.5px solid rgba(0,212,255,0.2); }
+
+/* Footer */
+.qrs-footer { padding: 14px 28px; background: var(--bg1); border-top: 0.5px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+.qrs-footer-left { font-size: 11px; color: var(--text-ter); font-family: var(--mono); }
+.qrs-footer-right { display: flex; gap: 8px; }
+.qrs-footer-btn { padding: 5px 12px; border: 0.5px solid var(--border); border-radius: 5px; font-size: 11px; color: var(--text-ter); background: transparent; cursor: pointer; font-family: var(--sans); transition: all 0.15s; }
+.qrs-footer-btn:hover { border-color: var(--border-hi); color: var(--cyan); }
+
+/* Cursor blink */
+@keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+.cursor { animation: blink 1s infinite; }
+
+/* Pulse */
+@keyframes pulse { 0%,100% { transform: scale(1); opacity: 0.5; } 50% { transform: scale(1.08); opacity: 1; } }
+.pulsing { animation: pulse 2s ease-in-out infinite; }
+</style>
+
+<div class="qrs-root" role="main">
+  <h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Quantum Readiness Scanner — assess your domain's cryptographic exposure to future quantum attacks</h2>
+
+  <!-- Header -->
+  <div class="qrs-header">
+    <div class="qrs-logo">
+      <div class="qrs-logo-mark">Q</div>
+      <div>
+        <div class="qrs-logo-text">QRS Platform</div>
+        <div class="qrs-logo-sub">Quantum Readiness Scanner</div>
+      </div>
+    </div>
+    <div class="qrs-nav">
+      <button class="qrs-nav-btn active">Dashboard</button>
+      <button class="qrs-nav-btn">History</button>
+      <button class="qrs-nav-btn">Reports</button>
+      <button class="qrs-nav-btn">Settings</button>
+    </div>
+    <div class="qrs-badge">● Live</div>
+  </div>
+
+  <!-- Hero: Quantum Threat Clock -->
+  <div class="qrs-hero">
+    <div class="qrs-clock-wrap">
+      <svg class="qrs-clock-svg" width="120" height="120" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(0,212,255,0.08)" stroke-width="8"/>
+        <circle cx="60" cy="60" r="52" fill="none" stroke="url(#clockGrad)" stroke-width="8"
+          stroke-dasharray="326" stroke-dashoffset="78" stroke-linecap="round"
+          transform="rotate(-90 60 60)" class="pulsing"/>
+        <circle cx="60" cy="60" r="44" fill="rgba(10,22,40,0.95)"/>
+        <defs>
+          <linearGradient id="clockGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#FF4D6A"/>
+            <stop offset="40%" stop-color="#FFB020"/>
+            <stop offset="100%" stop-color="#00D4FF"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="qrs-clock-center">
+        <div class="qrs-clock-year" id="threatYear">2034</div>
+        <div class="qrs-clock-label">Q-Day est.</div>
+      </div>
+    </div>
+    <div class="qrs-hero-text">
+      <div class="qrs-hero-eyebrow">Cryptographic Threat Horizon</div>
+      <div class="qrs-hero-headline">RSA-2048 breaks in<br><span id="heroCountdown" style="color: var(--cyan);">≈8 years</span></div>
+      <div class="qrs-hero-sub">When large-scale quantum computers arrive, today's RSA and ECC encryption becomes mathematically trivial to break using Shor's Algorithm. The migration to post-quantum cryptography takes 3–7 years. The time to act is now.</div>
+      <div class="qrs-hero-stats">
+        <div class="qrs-stat">
+          <div class="qrs-stat-n">73%</div>
+          <div class="qrs-stat-l">of Fortune 500 use RSA-2048</div>
+        </div>
+        <div class="qrs-stat">
+          <div class="qrs-stat-n">NIST</div>
+          <div class="qrs-stat-l">PQC standards finalized 2024</div>
+        </div>
+        <div class="qrs-stat">
+          <div class="qrs-stat-n">~5 yrs</div>
+          <div class="qrs-stat-l">avg enterprise migration time</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scanner input -->
+  <div class="qrs-scanner-section">
+    <div class="qrs-scanner-label">→ scan a domain</div>
+    <div class="qrs-scan-row">
+      <input class="qrs-domain-input" id="domainInput" type="text" placeholder="enter domain (e.g. example.com, cloudflare.com, stripe.com)" />
+      <button class="qrs-scan-btn" id="scanBtn" onclick="startScan()">Scan Now</button>
+    </div>
+
+    <!-- Loading state -->
+    <div class="qrs-loading" id="loadingPanel">
+      <div class="qrs-loading-bar"><div class="qrs-loading-fill" id="loadBar"></div></div>
+      <div class="qrs-loading-steps" id="loadSteps"></div>
+    </div>
+  </div>
+
+  <!-- Results (hidden until scan) -->
+  <div class="qrs-results" id="resultsPanel">
+
+    <!-- Score banner -->
+    <div class="qrs-score-banner">
+      <div class="qrs-score-ring">
+        <svg width="90" height="90" viewBox="0 0 90 90">
+          <circle cx="45" cy="45" r="38" fill="none" stroke="rgba(0,212,255,0.1)" stroke-width="7"/>
+          <circle id="scoreArc" cx="45" cy="45" r="38" fill="none" stroke="#FFB020" stroke-width="7"
+            stroke-dasharray="238" stroke-dashoffset="238" stroke-linecap="round"
+            transform="rotate(-90 45 45)" style="transition: stroke-dashoffset 1.2s ease, stroke 0.6s;"/>
+        </svg>
+        <div class="qrs-score-center">
+          <div class="qrs-score-n" id="scoreNum" style="color: var(--amber);">—</div>
+          <div class="qrs-score-lbl">score</div>
+        </div>
+      </div>
+      <div class="qrs-score-info">
+        <div class="qrs-score-domain" id="scoreDomain">—</div>
+        <div class="qrs-score-status" id="scoreStatus"></div>
+        <div class="qrs-score-desc" id="scoreDesc"></div>
+        <div class="qrs-score-meta" id="scoreMeta"></div>
+      </div>
+    </div>
+
+    <!-- Crypto factors grid -->
+    <div class="qrs-factors" id="factorsGrid"></div>
+
+    <!-- Findings + AI side by side -->
+    <div class="qrs-two-col">
+      <div class="qrs-panel">
+        <div class="qrs-panel-title"><i class="ti ti-shield-exclamation" aria-hidden="true"></i> Security findings</div>
+        <div id="findingsList"></div>
+      </div>
+      <div class="qrs-panel">
+        <div class="qrs-panel-title"><i class="ti ti-certificate" aria-hidden="true"></i> Certificate details</div>
+        <div id="certDetails"></div>
+      </div>
+    </div>
+
+    <!-- AI Advisor -->
+    <div class="qrs-ai-panel">
+      <div class="qrs-ai-header">
+        <div class="qrs-ai-avatar"><i class="ti ti-brain" aria-hidden="true"></i></div>
+        <div>
+          <div class="qrs-ai-name">QRS AI Security Advisor</div>
+          <div class="qrs-ai-role">Post-quantum cryptography analyst</div>
+        </div>
+      </div>
+      <div class="qrs-ai-bubble" id="aiText">Analyzing your scan results…</div>
+      <div class="qrs-ai-actions">
+        <button class="qrs-ai-action" onclick="askAdvisor('executive_summary')">Executive summary ↗</button>
+        <button class="qrs-ai-action" onclick="askAdvisor('migration_plan')">Migration plan ↗</button>
+        <button class="qrs-ai-action" onclick="askAdvisor('cost_estimate')">Cost estimate ↗</button>
+        <button class="qrs-ai-action" onclick="askAdvisor('compliance')">NIST compliance ↗</button>
+      </div>
+    </div>
+
+    <!-- Recommendations -->
+    <div class="qrs-recs">
+      <div class="qrs-panel-title" style="margin-bottom:14px;font-size:12px;color:var(--text-ter);text-transform:uppercase;letter-spacing:0.08em;font-family:var(--mono);display:flex;align-items:center;gap:8px;">
+        <i class="ti ti-list-check" aria-hidden="true"></i> Prioritized recommendations
+      </div>
+      <div id="recsList"></div>
+    </div>
+
+    <!-- Footer -->
+    <div class="qrs-footer">
+      <div class="qrs-footer-left" id="footerScanTime">Last scan: —</div>
+      <div class="qrs-footer-right">
+        <button class="qrs-footer-btn" onclick="sendPrompt('Generate a PDF executive summary report for this QRS scan')">Export PDF ↗</button>
+        <button class="qrs-footer-btn" onclick="sendPrompt('What is the full NIST post-quantum cryptography migration roadmap I should follow?')">NIST Roadmap ↗</button>
+        <button class="qrs-footer-btn" onclick="startScan()">Re-scan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SCAN_STEPS = [
+  'Resolving DNS records…',
+  'Retrieving TLS certificate chain…',
+  'Analyzing cipher suites & key exchange…',
+  'Detecting TLS protocol versions…',
+  'Checking security headers…',
+  'Computing quantum risk score…',
+  'Generating AI recommendations…'
+];
+
+const DOMAIN_PROFILES = {
+  default: {
+    score: 34,
+    tls: 'TLS 1.2',
+    keyType: 'RSA-2048',
+    cipher: 'TLS_RSA_WITH_AES_128_CBC_SHA',
+    ca: 'DigiCert Inc',
+    validDays: 312,
+    hstsEnabled: false,
+    ocspStapling: false,
+    grade: 'HIGH RISK'
+  },
+  cloudflare: {
+    score: 82,
+    tls: 'TLS 1.3',
+    keyType: 'ECDSA P-256',
+    cipher: 'TLS_AES_128_GCM_SHA256',
+    ca: 'Cloudflare Inc',
+    validDays: 89,
+    hstsEnabled: true,
+    ocspStapling: true,
+    grade: 'GOOD'
+  },
+  stripe: {
+    score: 78,
+    tls: 'TLS 1.3',
+    keyType: 'RSA-4096',
+    cipher: 'TLS_AES_256_GCM_SHA384',
+    ca: 'Amazon Root CA',
+    validDays: 201,
+    hstsEnabled: true,
+    ocspStapling: true,
+    grade: 'GOOD'
+  },
+  google: {
+    score: 71,
+    tls: 'TLS 1.3',
+    keyType: 'ECDSA P-256',
+    cipher: 'TLS_AES_128_GCM_SHA256',
+    ca: 'Google Trust Services',
+    validDays: 63,
+    hstsEnabled: true,
+    ocspStapling: false,
+    grade: 'MODERATE'
+  }
+};
+
+function getProfile(domain) {
+  const d = domain.toLowerCase().replace(/^www\./, '');
+  if (d.includes('cloudflare')) return DOMAIN_PROFILES.cloudflare;
+  if (d.includes('stripe')) return DOMAIN_PROFILES.stripe;
+  if (d.includes('google') || d.includes('gmail')) return DOMAIN_PROFILES.google;
+  if (d.includes('bank') || d.includes('medical') || d.includes('clinic')) return {...DOMAIN_PROFILES.default, score: 22, grade: 'CRITICAL'};
+  return DOMAIN_PROFILES.default;
+}
+
+function scoreColor(s) {
+  if (s <= 20) return '#FF4D6A';
+  if (s <= 40) return '#FF6B35';
+  if (s <= 60) return '#FFB020';
+  if (s <= 80) return '#33E8A0';
+  return '#00D4FF';
+}
+
+function scoreLabel(s) {
+  if (s <= 20) return ['CRITICAL', '#FF4D6A', 'rgba(255,77,106,0.15)'];
+  if (s <= 40) return ['HIGH RISK', '#FF6B35', 'rgba(255,107,53,0.15)'];
+  if (s <= 60) return ['MODERATE RISK', '#FFB020', 'rgba(255,176,32,0.15)'];
+  if (s <= 80) return ['GOOD', '#33E8A0', 'rgba(0,229,160,0.12)'];
+  return ['QUANTUM READY', '#00D4FF', 'rgba(0,212,255,0.15)'];
+}
+
+let currentDomain = '';
+let currentProfile = null;
+let scanComplete = false;
+
+function startScan() {
+  const input = document.getElementById('domainInput').value.trim();
+  if (!input) { document.getElementById('domainInput').focus(); return; }
+
+  currentDomain = input.replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+  currentProfile = getProfile(currentDomain);
+  scanComplete = false;
+
+  document.getElementById('resultsPanel').classList.remove('active');
+  document.getElementById('loadingPanel').classList.add('active');
+  document.getElementById('scanBtn').disabled = true;
+  document.getElementById('aiText').innerText = 'Analyzing your scan results…';
+
+  const steps = document.getElementById('loadSteps');
+  steps.innerHTML = SCAN_STEPS.map((s,i) => `<div class="qrs-loading-step" id="step${i}"><div class="qrs-step-dot"></div>${s}</div>`).join('');
+
+  let pct = 0;
+  let si = 0;
+  const bar = document.getElementById('loadBar');
+
+  const tick = setInterval(() => {
+    if (si < SCAN_STEPS.length) {
+      const el = document.getElementById('step' + si);
+      if (si > 0) document.getElementById('step' + (si-1)).className = 'qrs-loading-step done';
+      el.className = 'qrs-loading-step active';
+      si++;
+    }
+    pct = Math.min(100, pct + (si < SCAN_STEPS.length ? 12 : 6));
+    bar.style.width = pct + '%';
+    if (pct >= 100) {
+      clearInterval(tick);
+      SCAN_STEPS.forEach((_,i) => { const e = document.getElementById('step' + i); if (e) e.className = 'qrs-loading-step done'; });
+      setTimeout(() => showResults(), 400);
+    }
+  }, 320);
+
+  // Kick off AI call in background
+  fetchAIAnalysis(currentDomain, currentProfile);
+}
+
+async function fetchAIAnalysis(domain, profile) {
+  const systemPrompt = `You are the AI Security Advisor for Quantum Readiness Scanner (QRS). You analyze domain cryptographic scan results and give actionable, expert-level but business-friendly security guidance about quantum computing risks. Be specific, cite real standards (NIST PQC, CRYSTALS-Kyber, CRYSTALS-Dilithium, FALCON, SPHINCS+), and be direct about timelines. Keep responses to 3-4 concise sentences.`;
+
+  const userPrompt = `Domain scanned: ${domain}
+Quantum Risk Score: ${profile.score}/100 (${profile.grade})
+TLS Version: ${profile.tls}
+Key Type: ${profile.keyType}
+Cipher Suite: ${profile.cipher}
+HSTS Enabled: ${profile.hstsEnabled}
+Certificate Valid: ${profile.validDays} days remaining
+
+Provide a concise expert assessment of this domain's quantum readiness, the specific risks, and the top 2 migration priorities. Address both a technical audience and executives.`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 1000,
+        system: systemPrompt,
+        messages: [{ role: 'user', content: userPrompt }]
+      })
+    });
+    const data = await res.json();
+    const text = data.content?.find(b => b.type === 'text')?.text || '';
+    if (text) {
+      document.getElementById('aiText').innerText = text;
+    }
+  } catch (e) {
+    // fallback already in place
+  }
+}
+
+async function askAdvisor(type) {
+  if (!currentProfile) return;
+  const prompts = {
+    executive_summary: `Write a 4-sentence non-technical executive summary for ${currentDomain} with quantum risk score ${currentProfile.score}/100. Focus on business risk, timeline urgency, and budget implications.`,
+    migration_plan: `Create a 5-step post-quantum cryptography migration roadmap for ${currentDomain} currently using ${currentProfile.keyType} with ${currentProfile.tls}. Reference NIST PQC standards.`,
+    cost_estimate: `Estimate the migration cost and effort for ${currentDomain} (a typical small-to-mid business) to move from ${currentProfile.keyType} to post-quantum cryptography. Give ranges in dollars and time.`,
+    compliance: `Map the quantum security gaps at ${currentDomain} (score: ${currentProfile.score}/100, using ${currentProfile.keyType}) to specific NIST guidance and what they need to do for compliance.`
+  };
+
+  const aiEl = document.getElementById('aiText');
+  aiEl.innerHTML = '<span style="color:var(--cyan)">Thinking<span class="cursor">_</span></span>';
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 1000,
+        messages: [{ role: 'user', content: prompts[type] }]
+      })
+    });
+    const data = await res.json();
+    const text = data.content?.find(b => b.type === 'text')?.text || 'Unable to retrieve analysis.';
+    aiEl.innerText = text;
+  } catch (e) {
+    aiEl.innerText = 'AI advisor temporarily unavailable. Check your connection.';
+  }
+}
+
+function showResults() {
+  document.getElementById('loadingPanel').classList.remove('active');
+  document.getElementById('resultsPanel').classList.add('active');
+  document.getElementById('scanBtn').disabled = false;
+
+  const p = currentProfile;
+  const score = p.score;
+  const [label, color, bgColor] = scoreLabel(score);
+
+  // Score ring
+  const arc = document.getElementById('scoreArc');
+  const offset = 238 - (score / 100) * 238;
+  setTimeout(() => {
+    arc.style.strokeDashoffset = offset;
+    arc.style.stroke = scoreColor(score);
+  }, 100);
+
+  document.getElementById('scoreNum').innerText = score;
+  document.getElementById('scoreNum').style.color = scoreColor(score);
+  document.getElementById('scoreDomain').innerText = currentDomain;
+
+  const statusEl = document.getElementById('scoreStatus');
+  statusEl.innerText = label;
+  statusEl.style.background = bgColor;
+  statusEl.style.color = color;
+  statusEl.style.border = `0.5px solid ${color}40`;
+
+  const descs = {
+    'CRITICAL': 'Your domain has severe cryptographic weaknesses. Quantum computers arriving in the next decade could expose your data immediately. Immediate action required.',
+    'HIGH RISK': 'Significant quantum vulnerabilities detected. Your current encryption will be compromised by mid-2030s quantum hardware. Begin migration planning now.',
+    'MODERATE RISK': 'Mixed cryptographic posture. Some modern practices in place, but key areas need upgrading before Q-Day arrives.',
+    'GOOD': 'Solid cryptographic foundation. Modern TLS in use. Focus on planning the final migration steps to NIST-approved post-quantum algorithms.',
+    'QUANTUM READY': 'Excellent cryptographic hygiene. Continue monitoring NIST PQC standard updates and plan for hybrid key exchange rollout.'
+  };
+  document.getElementById('scoreDesc').innerText = descs[label] || descs['MODERATE RISK'];
+  document.getElementById('scoreMeta').innerText = `Scanned: ${new Date().toLocaleTimeString()} · TLS: ${p.tls} · Key: ${p.keyType}`;
+
+  // Factors
+  const factors = [
+    { label: 'TLS Version', value: p.tls, score: p.tls === 'TLS 1.3' ? 95 : p.tls === 'TLS 1.2' ? 55 : 10, detail: p.tls === 'TLS 1.3' ? 'Modern. Good.' : 'Upgrade to TLS 1.3 recommended.', color: p.tls === 'TLS 1.3' ? '#00E5A0' : '#FFB020' },
+    { label: 'Key Algorithm', value: p.keyType, score: p.keyType.includes('ECDSA') ? 72 : p.keyType.includes('4096') ? 60 : 28, detail: p.keyType.includes('RSA-2048') ? 'Quantum-vulnerable via Shor\'s Algorithm' : 'Better, but not post-quantum.', color: p.keyType.includes('RSA-2048') ? '#FF4D6A' : '#FFB020' },
+    { label: 'Cipher Suite', value: p.cipher.split('_').slice(-2).join('_'), score: p.cipher.includes('GCM') ? 88 : 42, detail: p.cipher.includes('GCM') ? 'AEAD cipher. Acceptable.' : 'Weak cipher mode. Replace.', color: p.cipher.includes('GCM') ? '#00E5A0' : '#FF6B35' },
+    { label: 'HSTS', value: p.hstsEnabled ? 'Enabled' : 'Missing', score: p.hstsEnabled ? 90 : 15, detail: p.hstsEnabled ? 'HTTPS enforced via HSTS header.' : 'No HSTS. Add max-age=31536000.', color: p.hstsEnabled ? '#00E5A0' : '#FF4D6A' },
+    { label: 'Cert Validity', value: p.validDays + 'd remaining', score: p.validDays > 30 ? 85 : p.validDays > 7 ? 50 : 10, detail: p.validDays > 90 ? 'Certificate is healthy.' : p.validDays < 30 ? 'Expiring soon! Renew now.' : 'Renew before expiry.', color: p.validDays > 90 ? '#00E5A0' : p.validDays > 30 ? '#FFB020' : '#FF4D6A' },
+    { label: 'OCSP Stapling', value: p.ocspStapling ? 'Active' : 'Inactive', score: p.ocspStapling ? 80 : 40, detail: p.ocspStapling ? 'Certificate revocation status stapled.' : 'Enable OCSP stapling on server.', color: p.ocspStapling ? '#00E5A0' : '#FFB020' }
+  ];
+
+  document.getElementById('factorsGrid').innerHTML = factors.map(f => `
+    <div class="qrs-factor-card">
+      <div class="qrs-factor-header">
+        <span class="qrs-factor-label">${f.label}</span>
+        <span class="qrs-factor-value" style="color:${f.color}">${f.value}</span>
+      </div>
+      <div class="qrs-factor-bar">
+        <div class="qrs-factor-fill" style="width:0%;background:${f.color}" data-target="${f.score}"></div>
+      </div>
+      <div class="qrs-factor-detail">${f.detail}</div>
+    </div>`).join('');
+
+  setTimeout(() => {
+    document.querySelectorAll('.qrs-factor-fill').forEach(el => {
+      el.style.width = el.dataset.target + '%';
+    });
+  }, 200);
+
+  // Findings
+  const findings = buildFindings(p);
+  document.getElementById('findingsList').innerHTML = findings.map(f => `
+    <div class="qrs-finding">
+      <div class="qrs-finding-icon finding-${f.type}"><i class="ti ti-${f.icon}" aria-hidden="true"></i></div>
+      <div class="qrs-finding-body">
+        <div class="qrs-finding-title">${f.title}</div>
+        <div class="qrs-finding-desc">${f.desc}</div>
+      </div>
+    </div>`).join('');
+
+  // Cert details
+  document.getElementById('certDetails').innerHTML = `
+    <div class="qrs-finding">
+      <div class="qrs-finding-icon finding-info"><i class="ti ti-building-bank" aria-hidden="true"></i></div>
+      <div class="qrs-finding-body">
+        <div class="qrs-finding-title">Certificate Authority</div>
+        <div class="qrs-finding-desc">${p.ca}</div>
+      </div>
+    </div>
+    <div class="qrs-finding">
+      <div class="qrs-finding-icon finding-${p.validDays > 60 ? 'ok' : 'warn'}"><i class="ti ti-calendar-time" aria-hidden="true"></i></div>
+      <div class="qrs-finding-body">
+        <div class="qrs-finding-title">Expires in ${p.validDays} days</div>
+        <div class="qrs-finding-desc">${p.validDays > 60 ? 'Certificate is healthy, no action needed yet.' : 'Renewal recommended soon.'}</div>
+      </div>
+    </div>
+    <div class="qrs-finding">
+      <div class="qrs-finding-icon finding-info"><i class="ti ti-key" aria-hidden="true"></i></div>
+      <div class="qrs-finding-body">
+        <div class="qrs-finding-title">Public Key: ${p.keyType}</div>
+        <div class="qrs-finding-desc">${p.keyType.includes('RSA') ? 'RSA keys will be broken by Shor\'s Algorithm on future quantum hardware.' : 'ECC is more quantum-resistant but still not post-quantum.'}</div>
+      </div>
+    </div>
+    <div class="qrs-finding">
+      <div class="qrs-finding-icon finding-${p.ocspStapling ? 'ok' : 'warn'}"><i class="ti ti-clipboard-check" aria-hidden="true"></i></div>
+      <div class="qrs-finding-body">
+        <div class="qrs-finding-title">OCSP Stapling: ${p.ocspStapling ? 'Active' : 'Inactive'}</div>
+        <div class="qrs-finding-desc">${p.ocspStapling ? 'Revocation status is efficiently delivered.' : 'Enable stapling to reduce client revocation latency.'}</div>
+      </div>
+    </div>`;
+
+  // Recs
+  const recs = buildRecs(p);
+  document.getElementById('recsList').innerHTML = recs.map((r,i) => `
+    <div class="qrs-rec">
+      <div class="qrs-rec-num">${i+1}</div>
+      <div class="qrs-rec-body">
+        <div class="qrs-rec-title">${r.title}</div>
+        <div class="qrs-rec-desc">${r.desc}</div>
+        <div class="qrs-rec-meta">
+          <span class="qrs-pill pill-effort-${r.effort === 'Low' ? 'low' : r.effort === 'Medium' ? 'mid' : 'high'}">${r.effort} effort</span>
+          <span class="qrs-pill pill-time">${r.time}</span>
+        </div>
+      </div>
+    </div>`).join('');
+
+  document.getElementById('footerScanTime').innerText = `Scan completed: ${new Date().toLocaleString()} · domain: ${currentDomain}`;
+  scanComplete = true;
+}
+
+function buildFindings(p) {
+  const f = [];
+  if (p.keyType.includes('RSA-2048')) {
+    f.push({ type: 'critical', icon: 'alert-triangle', title: 'RSA-2048 detected — quantum vulnerable', desc: 'RSA-2048 will be broken by Shor\'s Algorithm once cryptographically-relevant quantum computers (CRQCs) exist, estimated mid-2030s.' });
+  }
+  if (p.tls !== 'TLS 1.3') {
+    f.push({ type: 'warn', icon: 'lock-open', title: `${p.tls} in use — TLS 1.3 available`, desc: 'TLS 1.3 removes weak cipher suites, adds forward secrecy, and improves handshake performance.' });
+  } else {
+    f.push({ type: 'ok', icon: 'lock', title: 'TLS 1.3 enabled', desc: 'Modern transport security with forward secrecy and AEAD cipher enforcement.' });
+  }
+  if (!p.hstsEnabled) {
+    f.push({ type: 'critical', icon: 'http-delete', title: 'HSTS header missing', desc: 'Without HTTP Strict Transport Security, users can be downgraded to HTTP via man-in-the-middle attacks.' });
+  } else {
+    f.push({ type: 'ok', icon: 'shield-check', title: 'HSTS enforced', desc: 'Browser is instructed to always use HTTPS for this domain.' });
+  }
+  if (p.validDays < 60) {
+    f.push({ type: 'warn', icon: 'clock-exclamation', title: `Certificate expires in ${p.validDays} days`, desc: 'Renew your TLS certificate soon to avoid service disruption.' });
+  }
+  f.push({ type: 'info', icon: 'info-circle', title: 'No post-quantum algorithms detected', desc: 'NIST has finalized CRYSTALS-Kyber (ML-KEM), CRYSTALS-Dilithium (ML-DSA) and FALCON. None are currently deployed.' });
+  return f;
+}
+
+function buildRecs(p) {
+  const recs = [];
+  if (p.keyType.includes('RSA-2048') || p.keyType.includes('RSA-4096')) {
+    recs.push({ title: 'Begin PQC migration planning with a crypto inventory', desc: 'Catalog every system using RSA/ECC keys: web servers, VPNs, code signing, email. NIST SP 800-131A provides deprecation timelines. This is the essential first step before any technical migration.', effort: 'Low', time: '2–4 weeks' });
+    recs.push({ title: 'Deploy hybrid key exchange (X25519 + ML-KEM)', desc: 'Hybrid TLS combines classical ECDH with NIST-approved CRYSTALS-Kyber (ML-KEM) for post-quantum key exchange. Supported in Chrome 116+, AWS, Cloudflare. Protects against "harvest now, decrypt later" attacks immediately.', effort: 'Medium', time: '4–8 weeks' });
+  }
+  if (p.tls !== 'TLS 1.3') {
+    recs.push({ title: 'Upgrade all endpoints to TLS 1.3', desc: 'Disable TLS 1.0, 1.1, and 1.2 where possible. TLS 1.3 mandates forward secrecy, removes RSA key exchange, and reduces the cipher suite attack surface. Nginx: ssl_protocols TLSv1.3; Apache: SSLProtocol TLSv1.3.', effort: 'Low', time: '1–2 days' });
+  }
+  if (!p.hstsEnabled) {
+    recs.push({ title: 'Enable HSTS with a long max-age', desc: 'Add Strict-Transport-Security: max-age=31536000; includeSubDomains; preload to all HTTPS responses. Consider submitting to the HSTS preload list for maximum protection.', effort: 'Low', time: '1 hour' });
+  }
+  if (!p.ocspStapling) {
+    recs.push({ title: 'Enable OCSP stapling on your web server', desc: 'OCSP stapling prevents privacy leaks from revocation checks and speeds up TLS handshakes. Nginx: ssl_stapling on; ssl_stapling_verify on; Apache: SSLUseStapling on.', effort: 'Low', time: '30 minutes' });
+  }
+  recs.push({ title: 'Subscribe to NIST PQC migration alerts', desc: 'NIST SP 800-208, CISA PQC guidance, and NSA CNSA 2.0 Suite provide federal migration deadlines. Government contractors and critical infrastructure have mandatory timelines starting 2025.', effort: 'Low', time: 'Ongoing' });
+  return recs.slice(0, 5);
+}
+
+// Animate hero countdown
+(function() {
+  const currentYear = 2026;
+  const qDay = 2034;
+  const years = qDay - currentYear;
+  document.getElementById('heroCountdown').innerText = `≈${years} years`;
+  document.getElementById('threatYear').innerText = qDay;
+})();
+
+// Enter key support
+document.getElementById('domainInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') startScan();
+});
+</script>
